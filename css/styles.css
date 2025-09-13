@@ -1,0 +1,109 @@
+
+:root{
+  --brand:#6f42c1;
+  --bg:#faf7ff;
+  --text:#1a1a1a;
+}
+*{box-sizing:border-box}
+body{font-family:'Cairo', system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;background:var(--bg);color:var(--text)}
+.logo{font-size:1.25rem;color:var(--brand)}
+.logo:hover{color:#5a36a1}
+.section-title{font-weight:700}
+
+/* Placeholder images */
+.placeholder-img{
+  background: repeating-linear-gradient(45deg,#ece4ff,#ece4ff 10px,#f6f0ff 10px,#f6f0ff 20px);
+  display:flex;align-items:center;justify-content:center;
+  font-weight:700;opacity:.7;border-radius:.75rem;
+}
+
+/* CSS-only hero slider */
+.hero-slider {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1rem;
+}
+
+.hero-slider .slides {
+  display: flex;
+  animation: slide 18s infinite;
+}
+
+.hero-slider .slide {
+  min-width: 100%;
+  height: 400px;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.hero-slider .slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.hero-slider .dots {
+  position: absolute;
+  bottom: .75rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: .5rem;
+}
+
+.hero-slider .dot {
+  color: #fff;
+  text-decoration: none;
+  font-size: 2rem;
+  line-height: 1;
+  opacity: .7;
+}
+
+.hero-slider .dot:hover {
+  opacity: 1;
+}
+
+@keyframes slide{
+  0%{transform:translateX(0)}
+  28%{transform:translateX(0)}
+  33%{transform:translateX(-100%)}
+  61%{transform:translateX(-100%)}
+  66%{transform:translateX(-200%)}
+  94%{transform:translateX(-200%)}
+  100%{transform:translateX(0)}
+}
+
+/* Product grid (CSS Grid) */
+.product-grid{
+  display:grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap:1rem;
+}
+.product-card{background:#fff;border:1px solid #eee;border-radius:.75rem;padding:.75rem}
+.product-card .price{color:var(--brand)}
+
+/* Responsive */
+@media (max-width: 992px){
+  .product-grid{grid-template-columns: repeat(3, 1fr);}
+}
+@media (max-width: 768px){
+  .product-grid{grid-template-columns: repeat(2, 1fr);}
+  .hero-slider .slide{height:240px}
+}
+@media (max-width: 480px){
+  .product-grid{grid-template-columns: 1fr;}
+  .hero-slider .slide{height:200px}
+}
+
+/* CSS-only modal using :target */
+.modal-css{position:fixed;inset:0;background:rgba(0,0,0,.4);display:none;align-items:center;justify-content:center;padding:1rem}
+.modal-css:target{display:flex}
+.modal-card{background:#fff;padding:1.25rem;border-radius:.75rem;max-width:420px;width:100%;text-align:center}
+
+/* CSS-only toast using :target */
+.toast-css{position:fixed;inset:0;display:none;align-items:flex-end;justify-content:center;padding:1rem}
+.toast-css:target{display:flex}
+.toast-card{background:#fff;border:1px solid #eee;border-radius:.75rem;box-shadow:0 6px 20px rgba(0,0,0,.1);padding:.75rem 1rem;display:flex;align-items:center;gap:.75rem}
+.btn-close-css{margin-inline-start:1rem;text-decoration:none}

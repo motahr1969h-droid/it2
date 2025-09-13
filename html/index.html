@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>متجر البولقا</title>
+  <!-- Bootstrap CSS RTL -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body>
+<header class="site-header border-bottom">
+  <div class="container d-flex align-items-center justify-content-between py-2">
+    <a href="index.html" class="logo fw-bold text-decoration-none">البولقا</a>
+    <nav class="main-nav">
+      <ul class="nav gap-2">
+        <li class="nav-item"><a class="nav-link" href="index.html" target="_blank"><i class="fa-solid fa-house" ></i> الرئيسية</a></li>
+        <li class="nav-item"><a class="nav-link" href="products.html" target="_blank"><i class="fa-solid fa-box"></i> المنتجات</a></li>
+        <li class="nav-item"><a class="nav-link" href="about.html" target="_blank"><i class="fa-solid fa-leaf"></i> من نحن</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact.html"  target="_blank"><i class="fa-solid fa-envelope"></i> تواصل معنا</a></li>
+        <li class="nav-item"><a class="nav-link" href="login.html" target="_blank"><i class="fa-solid fa-right-to-bracket"></i> دخول</a></li>
+        <!-- 🔹 عنصر السلة -->
+        <li class="nav-item">
+          <a class="nav-link position-relative" href="cart.html" target="_blank">
+            <i class="fa-solid fa-cart-shopping"></i> السلة
+            <span id="cart-count" class="position-absolute top-0 start-0 translate-middle badge rounded-pill bg-danger d-none">0</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main class="py-4">
+
+  <!-- Bootstrap Carousel RTL -->
+  <div id="heroCarousel" class="carousel slide mb-4" data-bs-ride="carousel">
+    <!-- Indicators -->
+    <div class="carousel-indicators">
+      <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1">•</button>
+      <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1" aria-label="Slide 2">•</button>
+      <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2" aria-label="Slide 3">•</button>
+    </div>
+
+    <!-- Slides -->
+    <div class="carousel-inner text-center text-light">
+      <div class="carousel-item active">
+        <div class="d-flex align-items-center justify-content-center" style="height:400px; background: url('../Photo/img/ban3.webp') center/cover no-repeat;">
+          <div>
+            <h1 class="display-5 fw-bold">تيشرتات برشلونه الأصلية</h1>
+            <p class="lead">موديلات 2025 الجديدة</p>
+          </div>
+        </div>
+      </div>
+      <div class="carousel-item">
+        <div class="d-flex align-items-center justify-content-center" style="height:400px; background: url('../Photo/img/ban4.webp') center/cover no-repeat;">
+          <div>
+            <h2 class="display-6 fw-bold">تيشرتات الأرجنتين</h2>
+            <p class="lead">جودة عالية ومريحة</p>
+          </div>
+        </div>
+      </div>
+      <div class="carousel-item">
+        <div class="d-flex align-items-center justify-content-center" style="height:400px; background: url('../Photo/img/ban2.webp') center/cover no-repeat;">
+          <div>
+            <h2 class="display-6 fw-bold">شوزات أديداس</h2>
+            <p class="lead">راحة وأناقة في كل خطوة</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Controls -->
+    <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+      <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+      <span class="carousel-control-next-icon" aria-hidden="true"></span>
+    </button>
+  </div>
+
+  <!-- منتجات جديدة -->
+  <h3 class="section-title mb-3"><i class="fa-solid fa-sparkles"></i> منتجات جديدة</h3>
+  <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-3">
+    <!-- Product Cards -->
+    <div class="col">
+      <article class="card h-100">
+        <div class="ratio ratio-1x1 placeholder-img">
+          <img src="../Photo/img/barca1.jpg" alt="تيشرت برشلونه">
+        </div>
+        <div class="card-body">
+          <h5 class="card-title">تيشرت برشلونه 2025</h5>
+          <p class="card-text small text-muted">خامة ممتازة وتصميم رسمي للفريق.</p>
+          <a class="btn btn-outline-primary btn-sm" href="product.html#barca">تفاصيل</a>
+          <button class="btn btn-success btn-sm" onclick="addToCart('تيشرت برشلونه 2025', 150)">إضافة للسلة</button>
+        </div>
+      </article>
+    </div>
+    <div class="col">
+      <article class="card h-100">
+        <div class="ratio ratio-1x1 placeholder-img">
+          <img src="../Photo/img/Argantina.jpg" alt="تيشرت الأرجنتين">
+        </div>
+        <div class="card-body">
+          <h5 class="card-title">تيشرت الأرجنتين</h5>
+          <p class="card-text small text-muted">تصميم أنيق ومناسب للمشجعين.</p>
+          <a class="btn btn-outline-primary btn-sm" href="product.html#argentina">تفاصيل</a>
+          <button class="btn btn-success btn-sm" onclick="addToCart('تيشرت الأرجنتين', 140)">إضافة للسلة</button>
+        </div>
+      </article>
+    </div>
+    <div class="col">
+      <article class="card h-100">
+        <div class="ratio ratio-1x1 placeholder-img">
+          <img src="../Photo/img/adidas1.jpg" alt="شوزات أديداس">
+        </div>
+        <div class="card-body">
+          <h5 class="card-title">شوزات أديداس</h5>
+          <p class="card-text small text-muted">راحة مثالية لكل المناسبات.</p>
+          <a class="btn btn-outline-primary btn-sm" href="product.html#adidas">تفاصيل</a>
+          <button class="btn btn-success btn-sm" onclick="addToCart('شوزات أديداس', 250)">إضافة للسلة</button>
+        </div>
+      </article>
+    </div>
+  </div>
+</main>
+
+<footer class="border-top mt-5 py-4">
+  <div class="container d-flex flex-column flex-sm-row gap-3 align-items-center justify-content-between">
+    <p class="m-0 small">© 2025 البولقا. جميع الحقوق محفوظة.</p>
+    <div class="socials d-flex gap-3">
+      <a href="https://www.Instagram.com/li__1en" aria-label="Instagram" target="_blank"><i class="fa-brands fa-instagram"></i></a>
+      <a href="#" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+      <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a>
+    </div>
+  </div>
+</footer>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- جافاسكربت السلة -->
+<script>
+  // تحديث عداد السلة
+  function updateCartCount() {
+    const cart = JSON.parse(localStorage.getItem("cart")) || [];
+    let count = 0;
+    cart.forEach(item => count += item.quantity);
+    const badge = document.getElementById("cart-count");
+
+    if (count > 0) {
+      badge.textContent = count;
+      badge.classList.remove("d-none");
+    } else {
+      badge.classList.add("d-none");
+    }
+  }
+
+  // إضافة للسلة
+  function addToCart(name, price) {
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    const existing = cart.find(item => item.name === name);
+
+    if (existing) {
+      existing.quantity += 1;
+    } else {
+      cart.push({ name, price, quantity: 1 });
+    }
+
+    localStorage.setItem("cart", JSON.stringify(cart));
+    updateCartCount();
+    alert("تمت إضافة المنتج إلى السلة ✅");
+  }
+
+  // تشغيل عند تحميل الصفحة
+  document.addEventListener("DOMContentLoaded", updateCartCount);
+</script>
+</body>
+</html>
+

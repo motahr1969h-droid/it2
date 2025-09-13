@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>البولقا - متجر تيشرتات وشوزات</title>
+  <!-- Bootstrap CSS only -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+<header class="site-header border-bottom">
+  <div class="container d-flex align-items-center justify-content-between py-2">
+    <a href="index.html" class="logo fw-bold text-decoration-none">البولقا</a>
+    <nav class="main-nav">
+      <ul class="nav gap-2">
+        <li class="nav-item"><a class="nav-link" href="index.html"><i class="fa-solid fa-house"></i> الرئيسية</a></li>
+        <li class="nav-item"><a class="nav-link" href="products.html"><i class="fa-solid fa-shirt"></i> المنتجات</a></li>
+        <li class="nav-item"><a class="nav-link" href="about.html"><i class="fa-solid fa-futbol"></i> من نحن</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact.html"><i class="fa-solid fa-phone"></i> تواصل معنا</a></li>
+        <li class="nav-item"><a class="nav-link" href="login.html"><i class="fa-solid fa-user"></i> دخول</a></li>
+        <!-- زر السلة -->
+        <li class="nav-item">
+          <a class="nav-link position-relative" href="cart.html">
+            <i class="fa-solid fa-cart-shopping"></i> السلة
+            <span id="cart-count" class="position-absolute top-0 start-0 translate-middle badge rounded-pill bg-danger d-none">0</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main class="py-4">
+
+<section class="container">
+  <h2 class="section-title mb-3"><i class="fa-solid fa-user-plus"></i> إنشاء حساب جديد</h2>
+  <div class="card p-4 mx-auto" style="max-width: 520px;">
+    <form action="#" method="post">
+      <div class="row g-3">
+        <div class="col-md-6">
+          <label class="form-label">الاسم الأول</label>
+          <input type="text" class="form-control" required minlength="2">
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">اسم العائلة</label>
+          <input type="text" class="form-control" required minlength="2">
+        </div>
+        <div class="col-12">
+          <label class="form-label">البريد الإلكتروني</label>
+          <input type="email" class="form-control" required>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">كلمة المرور</label>
+          <input type="password" class="form-control" required minlength="6">
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">تأكيد كلمة المرور</label>
+          <input type="password" class="form-control" required minlength="6">
+        </div>
+        <div class="col-12 d-grid">
+          <button class="btn btn-success" type="submit"><i class="fa-solid fa-user-check"></i> إنشاء الحساب</button>
+        </div>
+      </div>
+    </form>
+  </div>
+</section>
+
+</main>
+<footer class="border-top mt-5 py-4">
+  <div class="container d-flex flex-column flex-sm-row gap-3 align-items-center justify-content-between">
+    <p class="m-0 small">© 2025 البولقا - متجر تيشرتات وشوزات. جميع الحقوق محفوظة.</p>
+    <div class="socials d-flex gap-3">
+      <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+      <a href="#" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+      <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a>
+    </div>
+  </div>
+</footer>
+
+<!-- سكربت تحديث عداد السلة -->
+<script>
+  function updateCartCount() {
+    const cart = JSON.parse(localStorage.getItem("cart")) || [];
+    let count = 0;
+    cart.forEach(item => count += item.quantity);
+    const badge = document.getElementById("cart-count");
+    if (badge) {
+      if (count > 0) {
+        badge.textContent = count;
+        badge.classList.remove("d-none");
+      } else {
+        badge.classList.add("d-none");
+      }
+    }
+  }
+  document.addEventListener("DOMContentLoaded", updateCartCount);
+</script>
+</body>
+</html>
+
